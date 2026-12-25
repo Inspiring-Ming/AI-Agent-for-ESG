@@ -22,7 +22,8 @@ The design follows a technology-neutral reference architecture for enterprise
 agentic AI (responsibilities L0–L9, interaction types T1–T8, boundary
 invariants I1–I4), and this repository is the replication package for its
 instantiation and evaluation, reported in *A Reference Architecture for
-Enterprise Agentic AI Integration*.
+Enterprise Agentic AI Integration: Responsibilities, Interactions, and
+Variability* (ICSA 2027; see [Citation](#citation)).
 
 ![Reference architecture](figures/reference-architecture.png)
 
@@ -92,12 +93,17 @@ knowledge graph or the services.
 
 ## Quick start
 
+Requirements: Docker with Docker Compose, and an Anthropic API key. The key is
+needed only to run the agent and to re-run the experiments; the recorded
+results in `output/` and the synthesis data in `synthesis/` can be inspected
+without it.
+
 ```bash
 git clone https://github.com/Inspiring-Ming/ESG-Metric-System ../esg-system
 export ESG_REPO=../esg-system   # path to the existing ESG system
 cp .env.example .env            # add your ANTHROPIC_API_KEY
 docker compose up -d --build    # ESG system, three MCP servers, agent service
-open http://localhost:8090      # ask the agent, watch each step, approve overrides
+open http://localhost:8090      # (macOS; otherwise open the URL in a browser) ask the agent, watch each step, approve overrides
 ./evaluate.sh                   # reproduce the recorded results (REPEATS=3 default)
 ```
 
@@ -160,7 +166,7 @@ companies (STMicroelectronics, Infineon, NXP, Microchip, ON Semiconductor, UMC,
 Micron) for 2021–2023; for others, such as TSMC, the system reports missing
 revenue, which the agent passes on.
 
-### Inference cost
+## Inference cost
 
 L4 caches the fixed prefix of every request (tool definitions and system
 prompt) and, automatically, the growing conversation of an execution, so each
@@ -177,7 +183,7 @@ tokens, of which about 14k are read from the cache.
 |---|---|
 | `ANTHROPIC_API_KEY` | required (in `.env`) |
 | `ANTHROPIC_MODEL` | default `claude-opus-5-5` |
-| `SESSION_SECRET` | signing key for L2 session tokens |
+| `SESSION_SECRET` | signing key for L2 session tokens (optional; a fixed default is used if unset, so set it for any shared deployment) |
 | `ESG_REPO` | path to the ESG Metric System checkout |
 
 ## Synthesis evidence
@@ -266,3 +272,23 @@ output/               recorded results (JSON)
 figures/              recorded-execution figure and its generator
 synthesis/            evidence base: sources, extracted items, normalized capabilities
 ```
+
+## Citation
+
+If you use this package, please cite the paper:
+
+```bibtex
+@inproceedings{yu2027reference,
+  author    = {Yu, Mingqin and Rabhi, Fethi and Zhu, Liming and Lu, Qinghua},
+  title     = {A Reference Architecture for Enterprise Agentic {AI} Integration:
+               Responsibilities, Interactions, and Variability},
+  booktitle = {2027 IEEE 24th International Conference on Software
+               Architecture (ICSA)},
+  year      = {2027},
+  note      = {To appear}
+}
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
